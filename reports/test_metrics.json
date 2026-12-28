@@ -1,0 +1,52 @@
+{
+  "project": "Automated Plant Disease Detection Using Deep Learning and Cloud Deployment",
+  "phase": "Phase 5 - Model Evaluation",
+  "evaluated_at": "2026-12-28T21:27:40",
+  "model_path": "models/plant_disease_mobilenetv2_160_baseline.keras",
+  "input_size": [
+    160,
+    160
+  ],
+  "num_classes": 15,
+  "test_images_evaluated": 3096,
+  "correct_predictions": 2512,
+  "incorrect_predictions": 584,
+  "batch_size": 16,
+  "augmentation_applied": false,
+  "preprocessing": "MobileNetV2 preprocess_input (applied once)",
+  "metrics": {
+    "test_accuracy": 0.81137,
+    "test_accuracy_percent": 81.14,
+    "macro_precision": 0.79564,
+    "macro_recall": 0.805849,
+    "macro_f1": 0.785547,
+    "weighted_precision": 0.826916,
+    "weighted_recall": 0.81137,
+    "weighted_f1": 0.808486
+  },
+  "evaluation_duration_seconds": 91.86,
+  "gradcam": {
+    "supported": true,
+    "target_backbone": "mobilenetv2_1.00_160",
+    "correct_count": 4,
+    "incorrect_count": 4,
+    "saved_files": [
+      "outputs/gradcam/correct_01_Tomato_Bacterial_spot.png",
+      "outputs/gradcam/correct_02_Potato___Late_blight.png",
+      "outputs/gradcam/correct_03_Potato___Early_blight.png",
+      "outputs/gradcam/correct_04_Tomato_Leaf_Mold.png",
+      "outputs/gradcam/incorrect_01_true_Tomato_Septoria_leaf_s_pred_Tomato_healthy.png",
+      "outputs/gradcam/incorrect_02_true_Potato___Late_blight_pred_Tomato_Late_blight.png",
+      "outputs/gradcam/incorrect_03_true_Tomato_Late_blight_pred_Potato___Late_blight.png",
+      "outputs/gradcam/incorrect_04_true_Tomato_Early_blight_pred_Tomato_Late_blight.png"
+    ]
+  },
+  "artifacts": {
+    "confusion_matrix_png": "outputs/confusion_matrix.png",
+    "confusion_matrix_csv": "reports/confusion_matrix.csv",
+    "classification_report_csv": "reports/classification_report.csv",
+    "classification_report_json": "reports/classification_report.json",
+    "test_metrics_json": "reports/test_metrics.json",
+    "gradcam_dir": "outputs/gradcam"
+  }
+}

@@ -1,0 +1,78 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dataset files (never upload the dataset; keep folder placeholder)
+dataset/*
+!dataset/.gitkeep
+
+# Optional TensorFlow disk cache (never commit)
+.tf_cache/
+
+# Ignore older/partial model files; keep the deployed 160x160 model and class labels
+models/*
+!models/.gitkeep
+!models/plant_disease_mobilenetv2_160_baseline.keras
+!models/class_names.json
+
+# Large regenerable split index (recreate deterministically with seed=42)
+reports/dataset_splits.csv
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/

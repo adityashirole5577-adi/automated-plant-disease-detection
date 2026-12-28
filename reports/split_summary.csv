@@ -1,0 +1,16 @@
+class_name,class_label,train_count,validation_count,test_count,total_count,class_weight
+Pepper__bell___Bacterial_spot,0,698,150,149,997,1.3798
+Pepper__bell___healthy,1,1035,222,221,1478,0.9305
+Potato___Early_blight,2,700,150,150,1000,1.3758
+Potato___healthy,3,106,23,23,152,9.0855
+Potato___Late_blight,4,700,150,150,1000,1.3758
+Tomato__Target_Spot,5,983,210,211,1404,0.9797
+Tomato__Tomato_mosaic_virus,6,261,56,56,373,3.6899
+Tomato__Tomato_YellowLeaf__Curl_Virus,7,2245,481,482,3208,0.429
+Tomato_Bacterial_spot,8,1489,319,319,2127,0.6468
+Tomato_Early_blight,9,700,150,150,1000,1.3758
+Tomato_healthy,10,1114,238,239,1591,0.8645
+Tomato_Late_blight,11,1336,287,286,1909,0.7209
+Tomato_Leaf_Mold,12,666,143,143,952,1.446
+Tomato_Septoria_leaf_spot,13,1240,265,266,1771,0.7767
+Tomato_Spider_mites_Two_spotted_spider_mite,14,1173,252,251,1676,0.821

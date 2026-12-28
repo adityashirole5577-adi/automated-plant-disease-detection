@@ -1,0 +1,159 @@
+{
+  "project": "Automated Plant Disease Detection Using Deep Learning and Cloud Deployment",
+  "phase": "Phase 4 - Model Building and Training (CPU-Optimized Baseline)",
+  "architecture": "MobileNetV2",
+  "pretrained_weights": "imagenet",
+  "include_top": false,
+  "image_size": [
+    160,
+    160
+  ],
+  "input_shape": [
+    160,
+    160,
+    3
+  ],
+  "num_classes": 15,
+  "dropout_rate": 0.3,
+  "loss_function": "sparse_categorical_crossentropy",
+  "optimizer": "Adam",
+  "random_seed": 42,
+  "data_pipeline": "native tf.io + tf.image (multithreaded)",
+  "cache_mode": "none",
+  "prefetch_buffer": 2,
+  "train_subset_fraction": 0.25,
+  "train_images_total_split": 14446,
+  "train_images_used": 3611,
+  "validation_images": 3096,
+  "test_images_used_in_training": 0,
+  "used_class_weights": true,
+  "class_weights_source": "recalculated_from_train_subset",
+  "class_weights_used": {
+    "0": {
+      "class_name": "Pepper__bell___Bacterial_spot",
+      "weight": 1.383525
+    },
+    "1": {
+      "class_name": "Pepper__bell___healthy",
+      "weight": 0.929472
+    },
+    "2": {
+      "class_name": "Potato___Early_blight",
+      "weight": 1.375619
+    },
+    "3": {
+      "class_name": "Potato___healthy",
+      "weight": 8.916049
+    },
+    "4": {
+      "class_name": "Potato___Late_blight",
+      "weight": 1.375619
+    },
+    "5": {
+      "class_name": "Tomato__Target_Spot",
+      "weight": 0.978591
+    },
+    "6": {
+      "class_name": "Tomato__Tomato_mosaic_virus",
+      "weight": 3.70359
+    },
+    "7": {
+      "class_name": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "weight": 0.429115
+    },
+    "8": {
+      "class_name": "Tomato_Bacterial_spot",
+      "weight": 0.647133
+    },
+    "9": {
+      "class_name": "Tomato_Early_blight",
+      "weight": 1.375619
+    },
+    "10": {
+      "class_name": "Tomato_healthy",
+      "weight": 0.865947
+    },
+    "11": {
+      "class_name": "Tomato_Late_blight",
+      "weight": 0.720758
+    },
+    "12": {
+      "class_name": "Tomato_Leaf_Mold",
+      "weight": 1.441517
+    },
+    "13": {
+      "class_name": "Tomato_Septoria_leaf_spot",
+      "weight": 0.776559
+    },
+    "14": {
+      "class_name": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "weight": 0.821615
+    }
+  },
+  "batch_size": 16,
+  "stage_1_feature_extraction": {
+    "planned_epochs": 6,
+    "completed_epochs": 6,
+    "learning_rate": 0.0005,
+    "trainable_parameters": 19215,
+    "duration_seconds": 2639.97
+  },
+  "stage_2_fine_tuning": {
+    "executed": false,
+    "planned_epochs": 0,
+    "completed_epochs": 0,
+    "learning_rate": null,
+    "last_n_base_layers": 0,
+    "unfrozen_base_layers": 0,
+    "frozen_batchnorm_layers": 0,
+    "trainable_parameters": 0,
+    "duration_seconds": 0.0
+  },
+  "callbacks": {
+    "early_stopping_patience": 3,
+    "reduce_lr_patience": 2,
+    "reduce_lr_factor": 0.5,
+    "min_learning_rate": 1e-06,
+    "checkpoint_monitor": "val_loss"
+  },
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.9",
+    "tensorflow_version": "2.19.1",
+    "keras_version": "3.16.0",
+    "cpu_logical_cores": 8,
+    "cpu_devices": [
+      "/physical_device:CPU:0"
+    ],
+    "gpu_devices": [],
+    "active_device": "CPU",
+    "total_ram_gb": 7.85,
+    "available_ram_gb": 0.77,
+    "selected_batch_size": 16,
+    "batch_size_reason": "user override"
+  },
+  "total_duration_seconds": 2657.21,
+  "best_epoch_metrics": {
+    "epoch": 5,
+    "stage": "feature_extraction",
+    "train_loss": 0.410201,
+    "train_accuracy": 0.876765,
+    "val_loss": 0.529799,
+    "val_accuracy": 0.830426
+  },
+  "final_epoch_metrics": {
+    "epoch": 6,
+    "stage": "feature_extraction",
+    "train_loss": 0.376557,
+    "train_accuracy": 0.880089,
+    "val_loss": 0.558692,
+    "val_accuracy": 0.812984
+  },
+  "artifacts": {
+    "best_model": "models/plant_disease_mobilenetv2_160_baseline.keras",
+    "training_history_csv": "reports/training_history.csv",
+    "training_curves_png": "outputs/training_curves.png",
+    "training_config_json": "reports/training_config.json",
+    "class_names_json": "models/class_names.json"
+  }
+}

@@ -1,0 +1,19 @@
+# Core Deep Learning Framework (includes Keras and MobileNetV2)
+tensorflow>=2.16.0,<2.20.0
+
+# Image Processing (headless version is recommended for cloud deployment)
+opencv-python-headless>=4.9.0
+Pillow>=10.2.0
+
+# Numerical Computing and Data Handling
+numpy>=1.26.0,<2.1.0
+pandas>=2.1.0
+
+# Visualization
+matplotlib>=3.8.0
+
+# Evaluation Metrics (classification report, confusion matrix)
+scikit-learn>=1.4.0
+
+# Web Application & Cloud Deployment UI
+streamlit>=1.50.0

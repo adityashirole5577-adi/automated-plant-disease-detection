@@ -1,0 +1,62 @@
+{
+  "0": {
+    "class_name": "Pepper__bell___Bacterial_spot",
+    "weight": 1.379752
+  },
+  "1": {
+    "class_name": "Pepper__bell___healthy",
+    "weight": 0.930499
+  },
+  "2": {
+    "class_name": "Potato___Early_blight",
+    "weight": 1.37581
+  },
+  "3": {
+    "class_name": "Potato___healthy",
+    "weight": 9.085535
+  },
+  "4": {
+    "class_name": "Potato___Late_blight",
+    "weight": 1.37581
+  },
+  "5": {
+    "class_name": "Tomato__Target_Spot",
+    "weight": 0.979722
+  },
+  "6": {
+    "class_name": "Tomato__Tomato_mosaic_virus",
+    "weight": 3.689911
+  },
+  "7": {
+    "class_name": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "weight": 0.428983
+  },
+  "8": {
+    "class_name": "Tomato_Bacterial_spot",
+    "weight": 0.646788
+  },
+  "9": {
+    "class_name": "Tomato_Early_blight",
+    "weight": 1.37581
+  },
+  "10": {
+    "class_name": "Tomato_healthy",
+    "weight": 0.864512
+  },
+  "11": {
+    "class_name": "Tomato_Late_blight",
+    "weight": 0.720858
+  },
+  "12": {
+    "class_name": "Tomato_Leaf_Mold",
+    "weight": 1.446046
+  },
+  "13": {
+    "class_name": "Tomato_Septoria_leaf_spot",
+    "weight": 0.776667
+  },
+  "14": {
+    "class_name": "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "weight": 0.821029
+  }
+}
