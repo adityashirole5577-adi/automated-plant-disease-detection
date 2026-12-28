@@ -1,198 +1,377 @@
-# Automated Plant Disease Detection Using Deep Learning and Cloud Deployment
+<div align="center">
 
-An end-to-end computer vision project that detects and classifies plant leaf diseases across **15 PlantVillage classes** using transfer learning with **MobileNetV2**, explains predictions with **Grad-CAM**, and serves an interactive **Streamlit** web application ready for cloud deployment.
+# 🌿 Automated Plant Disease Detection
+### Deep Learning · MobileNetV2 · Grad-CAM · Streamlit
 
----
+[![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.19.1-orange.svg)](https://www.tensorflow.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-FF4B4B.svg)](https://streamlit.io/)
+[![Model](https://img.shields.io/badge/Model-MobileNetV2-green.svg)](https://keras.io/api/applications/mobilenet/)
+[![License](https://img.shields.io/badge/License-Add%20your%20license-lightgrey.svg)](#license)
 
-## Problem Statement
+**An end-to-end deep learning application that classifies plant leaf images into 15 disease/healthy categories, explains predictions with Grad-CAM, and serves results through a cloud-deployed Streamlit app.**
 
-Crop diseases can severely reduce agricultural yield and quality when left undetected. Manual visual inspection is slow, subjective, and often unavailable to smallholders. This project automates leaf-based disease classification using a lightweight deep learning model suitable for low-resource hardware and web deployment.
+[🚀 Try the Live App](https://automated-plant-disease-detection-9uthdu4eazappfjwf9bykrn.streamlit.app/) · [📓 Project Notebook](Plant_Disease_Detection_Project_Walkthrough.ipynb) · [💻 GitHub Repository](https://github.com/adityashirole5577-adi/automated-plant-disease-detection)
 
----
-
-## Project Overview & Status
-
-- [x] **Phase 1:** Project Setup & Folder Structure
-- [x] **Phase 2:** Dataset Collection & Exploratory Data Analysis
-- [x] **Phase 3:** Preprocessing, Stratified Splitting & Class Weights
-- [x] **Phase 4:** CPU-Optimized MobileNetV2 Baseline Training
-- [x] **Phase 5:** Untouched Test Set Evaluation & Grad-CAM Visualizations
-- [x] **Phase 6:** Interactive Streamlit Web Application
-- [ ] **Phase 7:** Cloud Deployment *(next step)*
-
-> **Disclaimer:** Predictions and care notes produced by this application are strictly informational and educational — they are **not** professional agricultural or agronomic advice.
+</div>
 
 ---
 
-## Dataset Details
+## 📌 Project at a Glance
 
-- **Dataset:** PlantVillage (pepper bell, potato, and tomato leaf classes)
-- **Total classes:** `15`
-- **Total valid images:** `20,638` (`0` corrupted, `0` empty folders)
-- **Image formats:** `.jpg` (`20,636`), `.jpeg` (`1`), `.png` (`1`)
-- **Data quality notes handled:**
-  - Excluded the duplicate nested folder `dataset/PlantVillage/PlantVillage/` to prevent leakage.
-  - Skipped `1` unsupported non-image file (`Tomato__Tomato_YellowLeaf__Curl_Virus/svn-r6Yb5c`).
-  - Addressed the `21.11×` class imbalance (`Potato___healthy`: `152` vs. `Tomato__Tomato_YellowLeaf__Curl_Virus`: `3,208`) with stratified splitting and balanced class weights.
-- **Stratified split (`random_state=42`, zero path overlap):**
-  - Training split: `14,446` images (`70%`) — baseline trained on a stratified `25%` subset (`3,611` images, all 15 classes represented)
-  - Validation split: `3,096` images (`15%`, full set used)
-  - Test split: `3,096` images (`15%`, strictly held out until Phase 5 evaluation)
+| Item | Details |
+|---|---|
+| Problem | Multi-class plant leaf disease classification |
+| Dataset | 15-class subset of PlantVillage |
+| Valid images | 20,638 |
+| Model | ImageNet-pretrained MobileNetV2 |
+| Input size | 160 × 160 RGB |
+| Training approach | Transfer learning, frozen backbone baseline |
+| Test accuracy | **81.14%** |
+| Macro F1-score | **78.55%** |
+| Explainability | Grad-CAM heatmap and overlay |
+| User interface | Streamlit |
+| Deployment | Streamlit Community Cloud |
 
----
+## 🚀 Live Demo
 
-## Model Architecture & Training Configuration
+**[Open the deployed application](https://automated-plant-disease-detection-9uthdu4eazappfjwf9bykrn.streamlit.app/)**
 
-- **Backbone:** `MobileNetV2` (`weights="imagenet"`, `include_top=False`, frozen during baseline stage)
-- **Input shape:** `(160, 160, 3)` RGB preprocessed once with `mobilenet_v2.preprocess_input` (`[-1, 1]`)
-- **Classification head:**
-  - `GlobalAveragePooling2D`
-  - `Dropout(0.30)`
-  - `Dense(15, activation="softmax")` (`19,215` trainable parameters)
-- **Optimizer & Loss:** `Adam(lr=5e-4)`, `sparse_categorical_crossentropy`, balanced training class weights
-- **Augmentation (training only):** Random horizontal flip, rotation (`0.08`), zoom (`0.10`), brightness (`0.10`) applied before `preprocess_input`
-- **Saved model:** `models/plant_disease_mobilenetv2_160_baseline.keras` (`~9.4 MB`)
-- **Training runtime:** `6` epochs on CPU (`batch_size=16`, `2,657.21 s` total); best checkpoint at **epoch 5**
+Upload a JPG, JPEG, or PNG image of a supported plant leaf. The application returns:
+- The most likely class and its confidence score.
+- The top three predicted classes.
+- Grad-CAM heatmap and overlay to visualize influential image regions.
+- General informational care notes for the predicted category.
 
----
+> **Demo note:** A model prediction is a screening estimate, not a confirmed diagnosis. Results can be incorrect, especially for field images that differ from the training dataset.
 
-## Evaluation Results (Untouched Test Set)
+## 🎯 Problem Statement
 
-Evaluated on all **`3,096`** held-out test images (`2,512` correct, `584` incorrect, no augmentation):
+Plant diseases can negatively affect crop health, yield, and quality. Identifying symptoms manually can be time-consuming and depends on access to relevant agricultural expertise.
 
-| Metric | Value |
-| --- | ---: |
-| **Best Validation Accuracy (Epoch 5)** | **83.04%** *(val loss: `0.5298`)* |
-| **Test Accuracy** | **81.14%** |
-| **Macro Precision / Recall / F1** | `0.7956` / `0.8058` / `0.7855` |
-| **Weighted Precision / Recall / F1** | `0.8269` / `0.8114` / `0.8085` |
+This project explores how deep learning and computer vision can classify visible patterns in leaf images. It combines a lightweight transfer-learning model with an explainability visualization and a simple web interface.
 
-### Key Visualizations & Reports
-- Class distribution: `outputs/class_distribution.png`
-- Training curves: `outputs/training_curves.png`
-- Confusion matrix: `outputs/confusion_matrix.png` & `reports/confusion_matrix.csv`
-- Grad-CAM examples: `outputs/gradcam/`
-- Full metrics & reports: `reports/test_metrics.json`, `reports/classification_report.csv`, `reports/classification_report.json`
+### Objectives
+1. Prepare and audit a multi-class plant leaf image dataset.
+2. Build a computationally efficient image classifier using MobileNetV2.
+3. Evaluate the model on a held-out test set.
+4. Explain predictions visually using Grad-CAM.
+5. Deploy an accessible image-prediction application to the cloud.
 
----
+## 🧠 Model and Methodology
 
-## Streamlit Web Application Features
+### MobileNetV2 Transfer Learning
 
-- Upload **JPG**, **JPEG**, or **PNG** leaf images with graceful validation and error handling
-- Loads `models/plant_disease_mobilenetv2_160_baseline.keras` and `models/class_names.json` **once per session** (`@st.cache_resource`) using project-relative paths
-- Applies the exact training preprocessing pipeline (RGB → `160×160` → MobileNetV2 `preprocess_input` once)
-- Displays the **primary prediction**, **confidence percentage**, and **top-3 predictions**
-- Generates side-by-side **Grad-CAM** explanations (`Original` | `Heatmap` | `Overlay`) with a sidebar toggle
-- Provides general informational care notes for all 15 classes with a clear non-advisory disclaimer
-- Never modifies the model or accesses the test dataset during app execution
+MobileNetV2 is used as the pretrained feature extractor. Its ImageNet weights provide reusable visual features, while a custom classification head maps extracted features to the 15 project classes.
 
----
+**Architecture**
+```text
+Input image (160 × 160 × 3)
+          │
+          ▼
+MobileNetV2 backbone (ImageNet weights, frozen)
+          │
+          ▼
+Global Average Pooling
+          │
+          ▼
+Dropout (0.30)
+          │
+          ▼
+Dense layer (15 units, Softmax)
+          │
+          ▼
+15-class prediction
+```
 
-## Technology Stack
+### Training configuration
 
-| Category | Libraries / Tools |
-| --- | --- |
-| Language | Python `3.11` |
-| Deep Learning | TensorFlow / Keras (`MobileNetV2`) |
-| Image Processing | OpenCV (`opencv-python-headless`), Pillow |
-| Data & Metrics | NumPy, Pandas, scikit-learn |
-| Visualization | Matplotlib |
-| Web App & Deployment | Streamlit |
+| Parameter | Configuration |
+|---|---|
+| Backbone | MobileNetV2 |
+| Pretrained weights | ImageNet |
+| Input dimensions | 160 × 160 × 3 |
+| Optimizer | Adam |
+| Learning rate | 0.0005 |
+| Loss | Sparse categorical cross-entropy |
+| Batch size | 16 |
+| Epochs | 6 |
+| Training subset | 3,611 images (25% of training split) |
+| Best checkpoint | Epoch 5 |
+| Regularization | Dropout 0.30 |
+| Class imbalance | Balanced class weights |
+| Augmentation | Horizontal flip, rotation, zoom, brightness |
 
----
+The development environment was CPU-only, so a subset of the training split was used to keep the baseline experiment manageable. The full validation and test splits were retained.
 
-## Project Structure
+## 📊 Dataset and Preprocessing
+
+The project uses a 15-class subset of the PlantVillage dataset covering pepper bell, potato, and tomato leaf categories.
+
+| Dataset detail | Value |
+|---|---:|
+| Valid images | 20,638 |
+| Number of classes | 15 |
+| Training split | 14,446 (70%) |
+| Validation split | 3,096 (15%) |
+| Test split | 3,096 (15%) |
+| Training subset used | 3,611 |
+
+### Data quality and split safeguards
+- A duplicate nested dataset directory was excluded.
+- One unsupported non-image file was skipped.
+- Stratified splitting used `random_state=42`.
+- A zero-path-overlap check was used to prevent the same image from appearing across splits.
+- The test split was kept separate from training and validation and used for final evaluation.
+
+### Preprocessing
+1. Read each image and convert it to RGB.
+2. Resize to 160 × 160 pixels.
+3. Apply `mobilenet_v2.preprocess_input` to scale pixel values as expected by MobileNetV2.
+4. Apply augmentation only to training data.
+
+**Class imbalance matters:** the recorded largest class had 3,208 images while the smallest had 152 images (about 21.11× difference). Balanced class weights were used during baseline training. Macro and weighted metrics are both reported to provide a more complete view of performance.
+
+## 📈 Evaluation Results
+
+The final checkpoint was evaluated on all **3,096 held-out test images**. It correctly classified 2,512 images and misclassified 584.
+
+| Metric | Result |
+|---|---:|
+| Best validation accuracy (epoch 5) | 83.04% |
+| Test accuracy | **81.14%** |
+| Macro precision | 79.56% |
+| Macro recall | 80.58% |
+| Macro F1-score | **78.55%** |
+| Weighted precision | 82.69% |
+| Weighted recall | 81.14% |
+| Weighted F1-score | 80.85% |
+
+### Why report macro and weighted F1?
+- **Macro F1** calculates the F1-score for each class and averages them equally. It helps reveal performance on smaller classes.
+- **Weighted F1** averages class F1-scores according to their support, so larger classes contribute more.
+
+Accuracy alone can hide weaker results for less-represented categories. Review the class-level report and confusion matrix before drawing conclusions.
+
+### Generated outputs
+
+The repository contains evaluation artifacts such as:
+- `outputs/class_distribution.png`
+- `outputs/training_curves.png`
+- `outputs/confusion_matrix.png`
+- `outputs/gradcam/`
+- `reports/test_metrics.json`
+- `reports/classification_report.csv`
+- `reports/confusion_matrix.csv`
+
+## 🔍 Explainability with Grad-CAM
+
+Grad-CAM (Gradient-weighted Class Activation Mapping) creates a coarse heatmap showing image regions that influenced a selected class score.
+
+The application presents:
+- **Original image** — the uploaded leaf image.
+- **Heatmap** — model activation visualization.
+- **Overlay** — heatmap blended with the original image.
+
+Warm colors generally indicate regions with stronger influence on the selected prediction. Grad-CAM does not prove that a highlighted region is diseased or that the prediction is biologically correct.
+
+## 🖥️ Application Features
+
+- JPG, JPEG, and PNG image upload.
+- Input validation and user-friendly error handling.
+- Cached model loading using Streamlit resource caching.
+- Consistent RGB conversion, resizing, and MobileNetV2 preprocessing.
+- Primary prediction with confidence percentage.
+- Top-three prediction ranking.
+- Grad-CAM heatmap and overlay.
+- General informational care notes for all 15 supported classes.
+- Clear educational-use disclaimer.
+
+## 🗂️ Repository Structure
 
 ```text
-Automated_Plant_Disease_Detection/
+automated-plant-disease-detection/
+│
 ├── app/
-│   └── streamlit_app.py                  # Interactive Streamlit web application
+│   └── streamlit_app.py
+│
+├── dataset/
+│   └── .gitkeep                 # Dataset is not committed
+│
 ├── models/
-│   ├── plant_disease_mobilenetv2_160_baseline.keras  # Deployed trained model
-│   └── class_names.json                  # Ordered 15-class label mapping
+│   ├── plant_disease_mobilenetv2_160_baseline.keras
+│   └── class_names.json
+│
+├── outputs/
+│   ├── class_distribution.png
+│   ├── training_curves.png
+│   ├── confusion_matrix.png
+│   └── gradcam/
+│
+├── reports/
+│   ├── test_metrics.json
+│   ├── classification_report.csv
+│   └── confusion_matrix.csv
+│
 ├── src/
-│   ├── explore_dataset.py                # Phase 2 EDA & corruption check
-│   ├── data_preprocessing.py             # Phase 3 preprocessing & stratified splitting
-│   ├── train_model.py                    # Phase 4 MobileNetV2 training pipeline
-│   └── evaluate_model.py                 # Phase 5 test evaluation & Grad-CAM
-├── outputs/                              # EDA, training curves, confusion matrix, Grad-CAM
-├── reports/                              # Evaluation CSV/JSON summaries
-├── dataset/                              # Excluded from Git (.gitkeep only)
-├── requirements.txt                      # Python dependencies
-├── README.md                             # Project documentation
-└── .gitignore                            # Git ignore rules
+│   ├── explore_dataset.py
+│   ├── data_preprocessing.py
+│   ├── train_model.py
+│   └── evaluate_model.py
+│
+├── Plant_Disease_Detection_Project_Walkthrough.ipynb
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
----
+The raw image dataset and local virtual environment are intentionally excluded from GitHub. The trained model and class mapping are included so the application can perform inference without downloading the training dataset.
 
-## Run Locally
+## ⚙️ Run Locally
 
-### 1. Clone and create a virtual environment
-
+### 1. Clone the repository
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
-cd Automated_Plant_Disease_Detection
+git clone https://github.com/adityashirole5577-adi/automated-plant-disease-detection.git
+cd automated-plant-disease-detection
 ```
 
-**Windows (PowerShell):**
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell**
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
+**macOS / Linux**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Install dependencies
+Use Python 3.11 for the tested TensorFlow 2.19 environment.
 
+### 3. Install dependencies
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Launch the Streamlit app
-
+### 4. Start the Streamlit application
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
 Open `http://localhost:8501` in your browser.
 
----
+> The inference application uses the committed model and class mapping. The original PlantVillage dataset is not required just to run predictions.
 
-## Deploy to Streamlit Community Cloud
+## ☁️ Cloud Deployment
 
-1. Push this repository to **GitHub** (ensure `.venv/`, `dataset/`, and `.tf_cache/` are excluded by `.gitignore`, and that `models/plant_disease_mobilenetv2_160_baseline.keras` and `models/class_names.json` are committed).
-2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and click **Create app**.
-3. Select your GitHub repository and branch (`main`).
-4. Set **Main file path** to:
-   ```text
-   app/streamlit_app.py
-   ```
-5. Under **Advanced settings**, choose **Python 3.11** for smooth compatibility with TensorFlow `2.19`.
-6. Click **Deploy** and wait for `requirements.txt` dependencies to install.
+The application is deployed on **Streamlit Community Cloud** and connected to this GitHub repository.
 
-> `requirements.txt` uses `opencv-python-headless` to avoid missing `libGL` system library errors on Linux cloud containers.
+- Repository: `adityashirole5577-adi/automated-plant-disease-detection`
+- Branch: `main`
+- Main file: `app/streamlit_app.py`
+- Python runtime: `3.11`
 
----
+[Launch the live application](https://automated-plant-disease-detection-9uthdu4eazappfjwf9bykrn.streamlit.app/)
 
-## Reproducing the Training & Evaluation Pipeline
+TensorFlow wheels are Python-version-specific. The deployed runtime must remain compatible with the TensorFlow version specified in `requirements.txt`.
 
-After placing the PlantVillage dataset in `dataset/PlantVillage/`:
+## 🔁 Reproduce Training and Evaluation
+
+To reproduce the experiments, first obtain the PlantVillage dataset and place the selected class folders under `dataset/PlantVillage/`. The dataset is not included in this repository.
+
+Run from the repository root:
 
 ```bash
 # Phase 2: Dataset exploration
 python src/explore_dataset.py
 
-# Phase 3: Stratified splits & class weights (creates reports/dataset_splits.csv)
+# Phase 3: Preprocessing and stratified splitting
 python src/data_preprocessing.py
 
-# Phase 4: CPU-optimized baseline training (160x160, batch=16, 25% subset, 6 epochs)
+# Phase 4: Train the MobileNetV2 baseline
 python src/train_model.py --model-path models/plant_disease_mobilenetv2_160_baseline.keras
 
-# Phase 5: Evaluate on untouched test split & generate Grad-CAM images
+# Phase 5: Evaluate and generate Grad-CAM
 python src/evaluate_model.py
 ```
+
+Training can take a considerable amount of time on CPU. The saved model is already available for app inference, so retraining is optional.
+
+## 🧪 Project Notebook
+
+The companion notebook provides a guided walkthrough of:
+- Problem statement and project objectives.
+- Dataset audit and class distribution.
+- Preprocessing and split strategy.
+- MobileNetV2 architecture and training setup.
+- Training curves and test metrics.
+- Confusion matrix and class-level performance.
+- Grad-CAM examples.
+- Optional single-image inference.
+- Streamlit deployment, limitations, and future improvements.
+
+[Open the notebook](Plant_Disease_Detection_Project_Walkthrough.ipynb)
+
+## ⚠️ Limitations and Responsible Use
+
+- The model recognizes only the 15 categories represented in its training data.
+- PlantVillage images are relatively controlled; field images can differ in lighting, background, camera quality, leaf orientation, and disease severity.
+- The baseline used only 25% of the available training split because the development environment was CPU-only.
+- Test accuracy is 81.14%, so incorrect predictions are expected.
+- Confidence scores should not be interpreted as calibrated certainty.
+- Grad-CAM is an explanation aid, not proof of disease.
+- Care notes are general educational information, not treatment prescriptions.
+
+**This application is for educational and informational purposes only. It is not professional agricultural or agronomic advice. Consult a qualified local agricultural extension specialist or plant pathologist before taking treatment action.**
+
+## 🔮 Future Improvements
+
+- Train and validate on diverse real-world field images.
+- Expand supported crops and disease categories.
+- Compare MobileNetV2 with EfficientNet and other efficient architectures.
+- Explore fine-tuning and stronger imbalance-handling methods.
+- Evaluate probability calibration and confidence thresholds.
+- Add expert-reviewed feedback and model monitoring.
+- Test on an independent dataset collected outside PlantVillage.
+
+## 🛠️ Tech Stack
+
+| Area | Tools |
+|---|---|
+| Programming | Python |
+| Deep learning | TensorFlow, Keras |
+| Model | MobileNetV2 |
+| Image processing | OpenCV, Pillow |
+| Data handling | NumPy, Pandas |
+| Evaluation | scikit-learn |
+| Visualization | Matplotlib |
+| Explainability | Grad-CAM |
+| Web application | Streamlit |
+| Version control | Git, GitHub |
+| Cloud deployment | Streamlit Community Cloud |
+
+## 📚 References
+
+- [PlantVillage Dataset](https://github.com/spMohanty/PlantVillage-Dataset)
+- [MobileNetV2 paper](https://arxiv.org/abs/1801.04381)
+- [TensorFlow Keras MobileNetV2 documentation](https://www.tensorflow.org/api_docs/python/tf/keras/applications/MobileNetV2)
+- [Grad-CAM paper](https://arxiv.org/abs/1610.02391)
+- [Streamlit documentation](https://docs.streamlit.io/)
+
+## License
+
+No license has been specified for this repository yet. Add a `LICENSE` file before presenting the project as open source. Until then, reuse and redistribution permissions are not explicitly granted.
+
+---
+
+<div align="center">
+
+**Built as an end-to-end learning project in deep learning, computer vision, explainable AI, and cloud deployment.**
+
+[Live Demo](https://automated-plant-disease-detection-9uthdu4eazappfjwf9bykrn.streamlit.app/) · [GitHub](https://github.com/adityashirole5577-adi/automated-plant-disease-detection)
+
+</div>
